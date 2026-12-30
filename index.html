@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GenZify Studio — Digital Streetwear</title>
+  <meta name="description" content="Digital fashion characters, expressive streetwear drops and creator-led style for a new generation.">
+  <style>
+    @font-face {
+      font-family: 'Archivo';
+      src: url('https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLg.woff2') format('woff2');
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #e9e6e1;
+      --ink: #0b0b0b;
+      --mute: #77736d;
+      --pill: rgba(255, 255, 255, .42);
+      --line: rgba(11, 11, 11, .14);
+      --accent: #ff5a1f;
+      --vw: 100vw;
+      --u: calc(var(--vw) / 1440);
+      --n: min(calc(var(--vw) / 1440), calc(100svh / 760));
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Archivo', sans-serif;
+      font-stretch: 112%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    .lenis.lenis-stopped {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    /* Global atmospheric layers */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 59;
+      pointer-events: none;
+      box-shadow: inset 0 0 calc(220 * var(--n)) rgba(60, 52, 44, .22);
+    }
+
+    .grain {
+      position: fixed;
+      inset: -50%;
+      z-index: 60;
+      pointer-events: none;
+      opacity: .07;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      animation: grain 1s steps(6) infinite;
+      will-change: transform;
+    }
+
+    @keyframes grain {
+      0% { transform: translate(0, 0); }
+      20% { transform: translate(-3%, 2%); }
+      40% { transform: translate(2%, -4%); }
+      60% { transform: translate(-4%, -1%); }
+      80% { transform: translate(3%, 3%); }
+      100% { transform: translate(0, 0); }
+    }
+
+    /* Shared typography & pill classes */
+    .label-type {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 700;
+      font-stretch: 108%;
+      text-transform: uppercase;
+      letter-spacing: -.01em;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(16 * var(--n));
+      height: calc(50 * var(--n));
+      padding: 0 calc(9 * var(--n)) 0 calc(24 * var(--n));
+      border-radius: 999px;
+      background: var(--pill);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-family: 'Archivo', sans-serif;
+      font-weight: 700;
+      font-stretch: 108%;
+      text-transform: uppercase;
+      letter-spacing: -.01em;
+      font-size: calc(13 * var(--n));
+      white-space: nowrap;
+      transition: background .45s cubic-bezier(.2, .8, .2, 1), opacity .4s, transform .4s;
+    }
+
+    .pill:hover {
+      background: rgba(255, 255, 255, .75);
+    }
+
+    .pill-circle {
+      width: calc(32 * var(--n));
+      height: calc(32 * var(--n));
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex: none;
+      transition: background .45s cubic-bezier(.2, .8, .2, 1), transform .45s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .pill:hover .pill-circle {
+      background: var(--accent);
+      transform: rotate(90deg) scale(1.08);
+    }
+
+    /* Pre-reveal state */
+    body.pre .hero-still,
+    body.pre .wordmark .char,
+    body.pre .wordmark .wm-mark,
+    body.pre .hero-copy .line-inner,
+    body.pre .hero-tag,
+    body.pre .nav-item,
+    body.pre .bar-item {
+      opacity: 0;
+    }
+
+    /* Fixed top nav */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(66 * var(--n));
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .nav > * {
+      pointer-events: auto;
+    }
+
+    .nav-trailer {
+      position: absolute;
+      left: calc(53 * var(--n));
+      top: calc(8 * var(--n));
+      width: calc(178 * var(--n));
+    }
+
+    .nav-trailer svg {
+      width: calc(10 * var(--n));
+      height: calc(10 * var(--n));
+      display: block;
+    }
+
+    .nav-center {
+      position: absolute;
+      left: calc(463 * var(--n));
+      top: calc(22 * var(--n));
+      font-size: calc(14.5 * var(--n));
+      line-height: 1;
+      white-space: nowrap;
+      transition: opacity .4s, transform .4s;
+    }
+
+    .nav-market {
+      position: absolute;
+      right: calc(127 * var(--n));
+      top: calc(8 * var(--n));
+      width: calc(227 * var(--n));
+    }
+
+    .nav-market svg {
+      width: calc(11 * var(--n));
+      height: calc(11 * var(--n));
+      display: block;
+    }
+
+    .nav-menu {
+      position: absolute;
+      right: calc(55 * var(--n));
+      top: calc(8 * var(--n));
+      width: calc(50 * var(--n));
+      height: calc(50 * var(--n));
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .06);
+      display: grid;
+      place-items: center;
+      transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .nav-menu:hover {
+      transform: scale(1.08);
+    }
+
+    .nav-menu .bars {
+      position: relative;
+      width: calc(16 * var(--n));
+      height: calc(14 * var(--n));
+      display: block;
+    }
+
+    .nav-menu .bar {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: calc(16 * var(--n));
+      height: 2px;
+      margin-top: -1px;
+      background: var(--ink);
+      transition: transform .3s cubic-bezier(.2, .8, .2, 1), opacity .2s;
+    }
+
+    .nav-menu .bar-1 { transform: translateY(calc(-5 * var(--n))); }
+    .nav-menu .bar-2 { transform: translateY(0); }
+    .nav-menu .bar-3 { transform: translateY(calc(5 * var(--n))); }
+
+    body.menu-open .nav-menu .bar-1 { transform: translateY(0) rotate(45deg); }
+    body.menu-open .nav-menu .bar-2 { opacity: 0; }
+    body.menu-open .nav-menu .bar-3 { transform: translateY(0) rotate(-45deg); }
+
+    .nav-mini {
+      position: absolute;
+      left: calc(53 * var(--n));
+      top: calc(18 * var(--n));
+      display: inline-flex;
+      align-items: center;
+      gap: calc(8 * var(--n));
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: calc(30 * var(--n));
+      line-height: 1;
+      letter-spacing: -.02em;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity .3s ease, transform .3s ease;
+    }
+
+    .nav-mini svg {
+      width: calc(22 * var(--n));
+      height: calc(22 * var(--n));
+      display: block;
+      flex: none;
+    }
+
+    body.scrolled .nav-trailer,
+    body.scrolled .nav-center,
+    body.scrolled .nav-market {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition-duration: .22s;
+    }
+
+    body.scrolled .nav-mini {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      transition-delay: .12s;
+    }
+
+    /* Menu overlay */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      background: rgba(233, 230, 225, .86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 calc(53 * var(--n));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s ease;
+    }
+
+    body.menu-open .menu-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .menu-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: calc(12 * var(--n));
+    }
+
+    .menu-link {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-stretch: 125%;
+      text-transform: uppercase;
+      font-size: max(40px, calc(88 * var(--n)));
+      line-height: 1;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: baseline;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: transform .6s cubic-bezier(.16, 1, .3, 1), opacity .6s cubic-bezier(.16, 1, .3, 1), color .25s ease;
+    }
+
+    .menu-link:nth-child(1) { transition-delay: 0s, 0s, 0s; }
+    .menu-link:nth-child(2) { transition-delay: .06s, .06s, 0s; }
+    .menu-link:nth-child(3) { transition-delay: .12s, .12s, 0s; }
+
+    body.menu-open .menu-link {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .menu-link:hover {
+      color: var(--accent);
+    }
+
+    .menu-link span {
+      font-size: .18em;
+      font-weight: 500;
+      letter-spacing: .2em;
+      margin-right: .6em;
+    }
+
+    /* Fixed bottom bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(100 * var(--n));
+      z-index: 40;
+      pointer-events: none;
+      transition: opacity .5s ease, transform .5s ease;
+    }
+
+    .bottom-bar > * {
+      pointer-events: auto;
+    }
+
+    body.at-end .bottom-bar {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    body.at-end .bottom-bar > * {
+      pointer-events: none;
+    }
+
+    .bar-roadmap {
+      position: absolute;
+      left: calc(53 * var(--n));
+      bottom: calc(22 * var(--n));
+      width: calc(188 * var(--n));
+    }
+
+    .bar-roadmap svg {
+      width: calc(14 * var(--n));
+      height: calc(14 * var(--n));
+      display: block;
+    }
+
+    .bar-icon {
+      position: absolute;
+      left: calc(261 * var(--n));
+      bottom: calc(22 * var(--n));
+      width: calc(52 * var(--n));
+      height: calc(52 * var(--n));
+      border-radius: 50%;
+      background: var(--pill);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      transition: transform .35s cubic-bezier(.2, .8, .2, 1), background .35s;
+    }
+
+    .bar-icon:hover {
+      transform: rotate(-12deg) scale(1.06);
+      background: rgba(255, 255, 255, .75);
+    }
+
+    .bar-icon svg {
+      width: calc(26 * var(--n));
+      height: calc(26 * var(--n));
+      display: block;
+    }
+
+    .bar-switch {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(32 * var(--n));
+      display: flex;
+      align-items: center;
+      gap: calc(12 * var(--n));
+      white-space: nowrap;
+    }
+
+    .switch-hint {
+      font-size: calc(10 * var(--n));
+      font-weight: 700;
+      font-stretch: 108%;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .85);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, .18);
+    }
+
+    .genzify-key {
+      height: calc(32 * var(--n));
+      padding: 0 calc(36 * var(--n));
+      border-radius: calc(4 * var(--n));
+      background: var(--ink);
+      color: #fff;
+      font-family: 'Archivo', sans-serif;
+      font-weight: 700;
+      font-stretch: 108%;
+      font-size: calc(13 * var(--n));
+      text-transform: uppercase;
+      letter-spacing: -.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 calc(3 * var(--n)) 0 #000, 0 calc(6 * var(--n)) calc(14 * var(--n)) rgba(0, 0, 0, .18);
+      transition: transform .08s ease, box-shadow .08s ease;
+    }
+
+    .genzify-key.hit {
+      transform: translateY(calc(3 * var(--n)));
+      box-shadow: 0 0 0 #000, 0 calc(2 * var(--n)) calc(6 * var(--n)) rgba(0, 0, 0, .18);
+    }
+
+    .bar-index {
+      position: absolute;
+      left: calc(1111 * var(--n));
+      bottom: calc(40 * var(--n));
+      font-size: calc(13.5 * var(--n));
+      display: inline-flex;
+      align-items: center;
+      gap: calc(5 * var(--n));
+      white-space: nowrap;
+    }
+
+    .bar-index::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 1.5px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .45s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .bar-index:hover::after {
+      transform: scaleX(1);
+    }
+
+    .bar-index svg {
+      width: calc(11 * var(--n));
+      height: calc(11 * var(--n));
+      transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .bar-index:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: calc(4 * var(--n));
+    }
+
+    .bar-dots {
+      position: absolute;
+      right: calc(58 * var(--n));
+      bottom: calc(43 * var(--n));
+    }
+
+    .dot {
+      width: calc(3.5 * var(--n));
+      height: calc(3.5 * var(--n));
+      border-radius: 50%;
+      background: var(--ink);
+      animation: dotBlink 1.8s ease-in-out infinite;
+    }
+
+    .dot:nth-child(1) { animation-delay: 0s; }
+    .dot:nth-child(2) { animation-delay: .12s; }
+    .dot:nth-child(3) { animation-delay: .24s; }
+    .dot:nth-child(4) { animation-delay: .36s; }
+    .dot:nth-child(5) { animation-delay: .48s; }
+
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .2; }
+    }
+
+    /* Stage: shared video background for Hero + Story */
+    .stage {
+      position: relative;
+    }
+
+    .scene {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      margin-bottom: -100svh;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .9s ease;
+    }
+
+    body.scene-on .scene {
+      opacity: 1;
+    }
+
+    #scene-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      z-index: 1;
+      height: 100svh;
+      min-height: 520px;
+      overflow: hidden;
+    }
+
+    .hero-frame {
+      position: relative;
+      width: 100%;
+      height: max(calc(900 * var(--u)), 100%);
+    }
+
+    .hero-still {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 35%;
+      z-index: 0;
+    }
+
+    body:not(.video-bg) .hero-still {
+      display: block;
+    }
+
+    .wordmark {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      font-family: 'Archivo', sans-serif;
+      font-weight: 650;
+      line-height: 1;
+      font-size: calc(177 * var(--u));
+      white-space: nowrap;
+      color: var(--ink);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .wm-left {
+      position: absolute;
+      left: calc(53 * var(--u));
+      top: calc(72.3 * var(--u));
+      font-stretch: 107%;
+    }
+
+    .wm-mark {
+      position: absolute;
+      left: calc(710 * var(--u));
+      top: calc(105 * var(--u));
+      width: calc(70 * var(--u));
+      height: calc(70 * var(--u));
+      display: block;
+    }
+
+    .wm-right {
+      position: absolute;
+      left: calc(830 * var(--u));
+      top: calc(72.3 * var(--u));
+      font-stretch: 100%;
+    }
+
+    .wordmark .char {
+      display: inline-block;
+    }
+
+    .wordmark .char:last-child {
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      position: absolute;
+      top: calc(298 * var(--u));
+      z-index: 2;
+      font-family: 'Archivo', sans-serif;
+      font-weight: 600;
+      font-stretch: 104%;
+      font-size: calc(16.5 * var(--u));
+      line-height: 1.22;
+      text-transform: uppercase;
+      letter-spacing: -.005em;
+    }
+
+    .hero-copy-1 { left: calc(53 * var(--u)); }
+    .hero-copy-2 { left: calc(339 * var(--u)); }
+
+    .hero-copy strong {
+      font-weight: 850;
+    }
+
+    .line-mask {
+      display: block;
+      overflow: hidden;
+    }
+
+    .line-inner {
+      display: block;
+    }
+
+    .hero-tag {
+      position: absolute;
+      left: calc(1022 * var(--u));
+      top: calc(596 * var(--u));
+      z-index: 2;
+      font-size: calc(13.5 * var(--u));
+      display: inline-flex;
+      align-items: center;
+      gap: calc(10 * var(--u));
+      white-space: nowrap;
+    }
+
+    .hero-tag svg {
+      width: calc(46 * var(--u));
+      height: calc(8 * var(--u));
+      display: block;
+      overflow: visible;
+    }
+
+    .tag-line {
+      stroke-dasharray: 46;
+      stroke-dashoffset: 46;
+      animation: tagDraw 2.4s cubic-bezier(.6, 0, .2, 1) 1.6s infinite;
+    }
+
+    @keyframes tagDraw {
+      0% { stroke-dashoffset: 46; }
+      45% { stroke-dashoffset: 0; }
+      70% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -46; }
+    }
+
+    /* Story section */
+    .story {
+      position: relative;
+      z-index: 1;
+      height: 300svh;
+    }
+
+    .stick {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+    }
+
+    .story-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .story-still-wrap {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    body:not(.video-bg) .story-still-wrap {
+      display: block;
+    }
+
+    .story-still-bg {
+      position: absolute;
+      inset: -40px;
+      width: calc(100% + 80px);
+      height: calc(100% + 80px);
+      object-fit: cover;
+      filter: blur(36px) saturate(1.05);
+      opacity: .65;
+    }
+
+    .story-still {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 72% 50%;
+    }
+
+    .panel {
+      position: absolute;
+      left: calc(140 * var(--u));
+      top: calc(262 * var(--u));
+      width: calc(600 * var(--u));
+      z-index: 2;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.video-bg .panel-01 {
+      left: calc(860 * var(--u));
+    }
+
+    .panel-label {
+      font-size: calc(11 * var(--u));
+      letter-spacing: .35em;
+      color: var(--mute);
+      font-weight: 500;
+      font-stretch: 125%;
+      will-change: transform;
+    }
+
+    .panel-heading {
+      margin-top: calc(30 * var(--u));
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-stretch: 125%;
+      font-size: calc(40 * var(--u));
+      line-height: .92;
+      letter-spacing: -.025em;
+      text-transform: uppercase;
+    }
+
+    .panel-heading .line-mask {
+      padding-bottom: .04em;
+    }
+
+    .panel-body {
+      margin-top: calc(22 * var(--u));
+      font-size: calc(15.5 * var(--u));
+      line-height: 1.36;
+      color: #55514b;
+      font-stretch: 108%;
+      font-weight: 450;
+      max-width: calc(330 * var(--u));
+      will-change: transform;
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+
+    .dashes {
+      position: absolute;
+      left: calc(140 * var(--u));
+      top: calc(560 * var(--u));
+      z-index: 2;
+      display: flex;
+      gap: calc(8 * var(--u));
+      opacity: 0;
+      transition: left .6s cubic-bezier(.2, .8, .2, 1);
+      pointer-events: none;
+    }
+
+    .dashes.on-right {
+      left: calc(860 * var(--u));
+    }
+
+    .dash-track {
+      width: calc(46 * var(--u));
+      height: 2px;
+      background: var(--line);
+      overflow: hidden;
+    }
+
+    .dash-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--ink);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    /* Partners & Footer */
+    .partners {
+      position: relative;
+      z-index: 2;
+      padding-top: calc(56 * var(--n));
+      background: linear-gradient(180deg, #e9e6e1 0%, #f1efec 60%, #f4f3f1 100%);
+    }
+
+    .partners-head {
+      padding-left: calc(50 * var(--n));
+    }
+
+    .partners-label {
+      font-size: calc(11 * var(--n));
+      letter-spacing: .35em;
+      color: var(--mute);
+      font-weight: 500;
+      font-stretch: 125%;
+    }
+
+    .partners-title {
+      margin-top: calc(18 * var(--n));
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-stretch: 125%;
+      font-size: calc(42 * var(--n));
+      line-height: .9;
+      letter-spacing: -.025em;
+      text-transform: uppercase;
+    }
+
+    .track {
+      display: flex;
+      gap: calc(20 * var(--n));
+      padding: calc(28 * var(--n)) calc(50 * var(--n)) 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      cursor: grab;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .track.dragging {
+      cursor: grabbing;
+    }
+
+    .card {
+      flex: 0 0 calc(253 * var(--n));
+      aspect-ratio: 1.179;
+      overflow: hidden;
+      background: #cfcbc5;
+      position: relative;
+      user-select: none;
+    }
+
+    .card-art {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005542_4250aa05-1091-4015-b242-d58db718f6b7.png&w=2000&q=85');
+      background-size: 304.9% 203.25%;
+      background-repeat: no-repeat;
+      filter: grayscale(.85) contrast(1.02);
+      transition: filter 1s cubic-bezier(.16, 1, .3, 1), transform 1s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .card:hover .card-art {
+      filter: grayscale(0) contrast(1);
+      transform: scale(1.06);
+    }
+
+    .card-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: calc(28 * var(--n)) calc(14 * var(--n)) calc(12 * var(--n));
+      background: linear-gradient(to top, rgba(0, 0, 0, .55), transparent);
+      color: #fff;
+      font-size: calc(11 * var(--n));
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: calc(8 * var(--n));
+      transform: translateY(100%);
+      opacity: 0;
+      transition: transform .5s cubic-bezier(.16, 1, .3, 1), opacity .5s ease;
+      pointer-events: none;
+    }
+
+    .card:hover .card-caption {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .card-name {
+      font-weight: 700;
+      font-stretch: 108%;
+      text-transform: uppercase;
+      letter-spacing: -.01em;
+    }
+
+    .card-meta {
+      font-weight: 500;
+      letter-spacing: .2em;
+      opacity: .8;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .track-progress {
+      margin: calc(52 * var(--n)) calc(50 * var(--n)) 0;
+      height: 2px;
+      background: var(--line);
+      overflow: hidden;
+    }
+
+    .track-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--ink);
+      transform-origin: left;
+      transform: scaleX(.3);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      column-gap: calc(52 * var(--n));
+      padding: calc(76 * var(--n)) calc(50 * var(--n)) calc(30 * var(--n));
+      align-items: start;
+    }
+
+    .footer-quote {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-stretch: 125%;
+      font-size: calc(21 * var(--n));
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -.02em;
+    }
+
+    .footer-manifest {
+      font-size: calc(12.5 * var(--n));
+      color: var(--mute);
+      font-weight: 450;
+      font-stretch: 108%;
+      margin-top: calc(18 * var(--n));
+    }
+
+    .footer-connect {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-stretch: 125%;
+      font-size: calc(21 * var(--n));
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -.02em;
+      margin-right: calc(70 * var(--n));
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: calc(7 * var(--n));
+    }
+
+    .footer-link {
+      font-size: calc(13.5 * var(--n));
+      color: #4f4b45;
+      font-stretch: 108%;
+      display: inline-flex;
+      align-items: center;
+      gap: calc(5 * var(--n));
+      white-space: nowrap;
+      transition: color .25s ease;
+    }
+
+    .footer-link .arrow {
+      display: inline-block;
+      transition: transform .3s cubic-bezier(.2, .8, .2, 1), color .25s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--ink);
+    }
+
+    .footer-link:hover .arrow {
+      transform: translate(2px, -2px);
+      color: var(--accent);
+    }
+
+    .legal {
+      border-top: 1px solid var(--line);
+      margin: 0 calc(50 * var(--n));
+      padding: calc(36 * var(--n)) 0 calc(56 * var(--n));
+      font-size: calc(10 * var(--n));
+      letter-spacing: .38em;
+      font-weight: 600;
+      font-stretch: 125%;
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: calc(28 * var(--n));
+    }
+
+    .legal-copy {
+      color: var(--mute);
+    }
+
+    .legal-handle {
+      color: var(--ink);
+    }
+
+    .legal-spacer {
+      flex: 1;
+    }
+
+    .legal-link {
+      transition: color .25s ease;
+    }
+
+    .legal-link:hover {
+      color: var(--accent);
+    }
+
+    /* Phone layout (<= 820px, 390px design) */
+    @media (max-width: 820px) {
+      :root {
+        --u: calc(100vw / 390);
+        --n: var(--u);
+      }
+
+      .nav {
+        height: calc(70 * var(--n));
+        transition: background .3s ease;
+      }
+
+      body.scrolled .nav {
+        background: linear-gradient(to bottom, var(--bg) 62%, rgba(233, 230, 225, 0));
+      }
+
+      .nav-trailer {
+        left: calc(16 * var(--n));
+        top: calc(14 * var(--n));
+        width: auto;
+        height: calc(42 * var(--n));
+        padding: 0 calc(6 * var(--n)) 0 calc(16 * var(--n));
+        gap: calc(10 * var(--n));
+        font-size: calc(11 * var(--n));
+      }
+
+      .nav-trailer .pill-circle {
+        width: calc(30 * var(--n));
+        height: calc(30 * var(--n));
+      }
+
+      body.scrolled .nav-trailer {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+
+      .nav-center,
+      .nav-market,
+      .nav-mini {
+        display: none;
+      }
+
+      .nav-menu {
+        right: calc(16 * var(--n));
+        top: calc(14 * var(--n));
+        width: calc(42 * var(--n));
+        height: calc(42 * var(--n));
+      }
+
+      .bottom-bar {
+        height: calc(82 * var(--n));
+      }
+
+      .bar-roadmap,
+      .bar-icon,
+      .bar-index,
+      .bar-dots,
+      .switch-hint {
+        display: none;
+      }
+
+      .bar-switch {
+        bottom: calc(20 * var(--n));
+      }
+
+      .genzify-key {
+        height: calc(38 * var(--n));
+        font-size: calc(12 * var(--n));
+        padding: 0 calc(28 * var(--n));
+      }
+
+      .scene {
+        display: none;
+      }
+
+      body.video-bg .scene {
+        display: block;
+      }
+
+      .hero {
+        height: auto;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      body.video-bg .hero {
+        height: 100svh;
+        min-height: 560px;
+      }
+
+      .hero-frame {
+        height: auto;
+        padding: calc(84 * var(--u)) calc(16 * var(--u)) 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      body.video-bg .hero-frame {
+        height: 100%;
+      }
+
+      .wordmark {
+        position: relative;
+        inset: auto;
+        font-size: calc(76 * var(--u));
+        line-height: .9;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(4 * var(--u)) calc(10 * var(--u));
+      }
+
+      .wm-left,
+      .wm-mark,
+      .wm-right {
+        position: static;
+      }
+
+      .wm-left {
+        letter-spacing: -.02em;
+      }
+
+      .wm-mark {
+        width: calc(36 * var(--u));
+        height: calc(36 * var(--u));
+      }
+
+      .wm-right {
+        flex-basis: 100%;
+        letter-spacing: -.02em;
+      }
+
+      .hero-copy {
+        position: static;
+        font-size: calc(14 * var(--u));
+        margin-top: calc(18 * var(--u));
+      }
+
+      .hero-copy-2 {
+        margin-top: calc(12 * var(--u));
+      }
+
+      .hero-still {
+        display: block;
+        position: relative;
+        inset: auto;
+        width: calc(100% + 32 * var(--u));
+        margin-left: calc(-16 * var(--u));
+        margin-top: calc(-12 * var(--u));
+        height: calc(470 * var(--u));
+        object-fit: cover;
+        object-position: 57% 40%;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 26%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 26%);
+      }
+
+      body.video-bg .hero-still {
+        display: none;
+      }
+
+      .hero-tag {
+        position: absolute;
+        left: auto;
+        top: auto;
+        right: calc(16 * var(--u));
+        bottom: calc(20 * var(--u));
+        font-size: calc(12 * var(--u));
+      }
+
+      body.video-bg .hero-tag {
+        bottom: calc(82 * var(--u));
+      }
+
+      body:not(.video-bg) .story {
+        height: auto;
+      }
+
+      body:not(.video-bg) .stick {
+        position: static;
+        height: auto;
+        overflow: visible;
+      }
+
+      body:not(.video-bg) .story-frame {
+        height: auto;
+        padding: calc(44 * var(--u)) calc(16 * var(--u)) 0;
+      }
+
+      body:not(.video-bg) .panel {
+        position: static;
+        width: 100%;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        margin-bottom: calc(34 * var(--u));
+      }
+
+      body:not(.video-bg) .panel-label {
+        font-size: calc(11 * var(--u));
+        transform: none;
+      }
+
+      body:not(.video-bg) .panel-heading {
+        margin-top: calc(16 * var(--u));
+        font-size: calc(33 * var(--u));
+      }
+
+      body:not(.video-bg) .panel-heading .line-inner {
+        transform: none;
+      }
+
+      body:not(.video-bg) .panel-body {
+        margin-top: calc(14 * var(--u));
+        font-size: calc(14.5 * var(--u));
+        max-width: none;
+        transform: none;
+      }
+
+      body:not(.video-bg) .dashes {
+        display: none;
+      }
+
+      .story-still-wrap {
+        display: block;
+        position: relative;
+        inset: auto;
+        width: calc(100% + 32 * var(--u));
+        margin-left: calc(-16 * var(--u));
+        height: calc(520 * var(--u));
+      }
+
+      body.video-bg .story {
+        height: 300svh;
+      }
+
+      body.video-bg .stick {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: hidden;
+      }
+
+      body.video-bg .story-frame {
+        height: 100%;
+        padding: 0;
+      }
+
+      body.video-bg .panel {
+        position: absolute;
+        left: calc(16 * var(--u));
+        right: calc(16 * var(--u));
+        top: calc(74 * var(--u));
+        width: auto;
+        opacity: 0;
+        margin-bottom: 0;
+        pointer-events: none;
+      }
+
+      body.video-bg .panel-label {
+        font-size: calc(11 * var(--u));
+      }
+
+      body.video-bg .panel-heading {
+        margin-top: calc(10 * var(--u));
+        font-size: calc(28 * var(--u));
+      }
+
+      body.video-bg .panel-body {
+        margin-top: calc(10 * var(--u));
+        font-size: calc(13.5 * var(--u));
+        max-width: calc(350 * var(--u));
+      }
+
+      body.video-bg .dashes {
+        display: flex;
+        left: calc(16 * var(--u));
+        top: calc(262 * var(--u));
+      }
+
+      body.video-bg .story-still-wrap {
+        display: none;
+      }
+
+      .story-still-bg {
+        display: none;
+      }
+
+      .story-still {
+        object-position: 72% 50%;
+      }
+
+      .partners {
+        padding-top: calc(44 * var(--n));
+      }
+
+      .partners-head {
+        padding-left: calc(16 * var(--n));
+      }
+
+      .partners-title {
+        font-size: calc(33 * var(--n));
+      }
+
+      .track {
+        gap: calc(12 * var(--n));
+        padding: calc(22 * var(--n)) calc(16 * var(--n)) 0;
+      }
+
+      .card {
+        flex: 0 0 calc(240 * var(--n));
+      }
+
+      .card-art {
+        filter: grayscale(.3);
+      }
+
+      .card-caption {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .track-progress {
+        margin: calc(32 * var(--n)) calc(16 * var(--n)) 0;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: calc(28 * var(--n)) calc(16 * var(--n));
+        padding: calc(48 * var(--n)) calc(16 * var(--n)) calc(28 * var(--n));
+      }
+
+      .footer-brand,
+      .footer-connect {
+        grid-column: 1 / -1;
+      }
+
+      .footer-quote,
+      .footer-connect {
+        font-size: calc(24 * var(--n));
+        margin-right: 0;
+      }
+
+      .connect-br {
+        display: none;
+      }
+
+      .legal {
+        margin: 0 calc(16 * var(--n));
+        padding: calc(24 * var(--n)) 0 calc(110 * var(--n));
+        flex-wrap: wrap;
+        white-space: normal;
+        gap: calc(12 * var(--n)) calc(20 * var(--n));
+      }
+
+      .legal-spacer {
+        display: none;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .grain {
+        display: none !important;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      function setVw() {
+        document.documentElement.style.setProperty('--vw', document.documentElement.clientWidth + 'px');
+      }
+      setVw();
+      window.addEventListener('resize', setVw, { passive: true });
+    })();
+  </script>
+</head>
+<body class="pre">
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Fixed Top Nav -->
+  <header class="nav">
+    <button type="button" class="pill nav-trailer nav-item" id="btn-trailer">
+      <span>PLAY TRAILER</span>
+      <span class="pill-circle" aria-hidden="true">
+        <svg viewBox="0 0 10 10"><path d="M2.5 1.2 L9 5 L2.5 8.8 z" fill="#fff"/></svg>
+      </span>
+    </button>
+
+    <div class="label-type nav-center nav-item">GENZIFY — DIGITAL STREETWEAR</div>
+
+    <a href="#partners" class="pill nav-market nav-item" data-scroll-link>
+      <span>VIEW MARKETPLACE</span>
+      <span class="pill-circle" aria-hidden="true">
+        <svg viewBox="0 0 10 10">
+          <line x1="3.4" y1="2" x2="3.4" y2="8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="6.6" y1="2" x2="6.6" y2="8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+    </a>
+
+    <button type="button" class="nav-menu nav-item" id="btn-menu" aria-label="Open menu" aria-expanded="false">
+      <span class="bars" aria-hidden="true">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+        <span class="bar bar-3"></span>
+      </span>
+    </button>
+
+    <a href="#top" class="nav-mini" data-scroll-link aria-label="GenZify home">
+      <svg viewBox="0 0 70 70" aria-hidden="true">
+        <circle cx="35" cy="35" r="31" fill="none" stroke="currentColor" stroke-width="7"/>
+        <path d="M31.5 27.2 A8.5 8.5 0 1 0 32.5 39.2 L32.5 35.2 L26.5 35.2" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M38.5 26.8 L49.5 26.8 L38.5 43.2 L49.5 43.2" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>GenZify</span>
+    </a>
+  </header>
+
+  <!-- Full-screen Menu Overlay -->
+  <nav class="menu-overlay" id="menu-overlay" aria-label="Primary navigation" aria-hidden="true">
+    <div class="menu-links">
+      <a href="#top" class="menu-link" data-scroll-link><span>01</span>The Drop</a>
+      <a href="#walk" class="menu-link" data-scroll-link><span>02</span>The Walk</a>
+      <a href="#partners" class="menu-link" data-scroll-link><span>03</span>Partners</a>
+    </div>
+  </nav>
+
+  <!-- Fixed Bottom Bar -->
+  <div class="bottom-bar" id="bottom-bar">
+    <a href="#walk" class="pill bar-roadmap bar-item" data-scroll-link>
+      <span>OUR ROADMAP</span>
+      <span class="pill-circle" aria-hidden="true">
+        <svg viewBox="0 0 14 14" fill="none">
+          <circle cx="3.8" cy="4" r="1.8" stroke="#fff" stroke-width="1.4"/>
+          <circle cx="10.2" cy="10" r="1.8" stroke="#fff" stroke-width="1.4"/>
+          <path d="M5.6 4 C9.4 4, 4.6 10, 8.4 10" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+    </a>
+
+    <button type="button" class="bar-icon bar-item" id="btn-avatar" aria-label="Random GenZify avatar">
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M5.6 5.2 L11.1 10.4 Q14 9.6 16.9 10.4 L22.4 5.2 L23.2 14.6 Q22.4 20.8 14 23.8 Q5.6 20.8 4.8 14.6 Z" fill="#0b0b0b"/>
+        <rect x="8.6" y="12.6" width="10.8" height="3.4" rx="1.4" fill="#ff5a1f"/>
+        <circle cx="14" cy="19.3" r="1.15" fill="#e9e6e1"/>
+      </svg>
+    </button>
+
+    <div class="bar-switch bar-item">
+      <span class="switch-hint">PRESS</span>
+      <button type="button" class="genzify-key" id="genzify-key">GENZIFY KEY</button>
+      <span class="switch-hint">TO SWITCH</span>
+    </div>
+
+    <a href="#partners" class="label-type bar-index bar-item" data-scroll-link>
+      <span>FASHION INDEX</span>
+      <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M2.5 9.5 L9.5 2.5 M4 2.5 H9.5 V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+    <div class="dots bar-dots bar-item" aria-hidden="true">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+  </div>
+
+  <!-- Stage: Shared Scene + Hero + Story -->
+  <main id="top">
+    <div class="stage" id="stage">
+      <div class="scene" aria-hidden="true">
+        <canvas id="scene-canvas"></canvas>
+      </div>
+
+      <!-- Section 1: Hero -->
+      <section class="hero" id="hero">
+        <div class="hero-frame">
+          <h1 class="wordmark" id="wordmark" aria-label="GenZify Studio">
+            <span class="wm-left" id="wm-left"><span class="char">G</span><span class="char">e</span><span class="char">n</span><span class="char">Z</span><span class="char">i</span><span class="char">f</span><span class="char">y</span></span>
+            <svg class="wm-mark" viewBox="0 0 70 70" aria-hidden="true">
+              <circle cx="35" cy="35" r="31" fill="none" stroke="currentColor" stroke-width="7"/>
+              <path d="M31.5 27.2 A8.5 8.5 0 1 0 32.5 39.2 L32.5 35.2 L26.5 35.2" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M38.5 26.8 L49.5 26.8 L38.5 43.2 L49.5 43.2" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="wm-right" id="wm-right"><span class="char">S</span><span class="char">T</span><span class="char">U</span><span class="char">D</span><span class="char">I</span><span class="char">O</span></span>
+          </h1>
+
+          <div class="hero-copy hero-copy-1">
+            <span class="line-mask"><span class="line-inner"><strong>BUILT IN 3D,</strong> READY</span></span>
+            <span class="line-mask"><span class="line-inner">TO REDEFINE DIGITAL</span></span>
+            <span class="line-mask"><span class="line-inner">STREETWEAR</span></span>
+          </div>
+
+          <div class="hero-copy hero-copy-2">
+            <span class="line-mask"><span class="line-inner">MEET THE</span></span>
+            <span class="line-mask"><span class="line-inner"><strong>7777 STYLED</strong></span></span>
+            <span class="line-mask"><span class="line-inner">GENZIFY AVATARS</span></span>
+          </div>
+
+          <img class="hero-still" id="hero-still" alt="A GenZify fennec fox character in orange shield sunglasses, a silver chain and a white varsity jacket">
+
+          <div class="label-type hero-tag">
+            <span>GZFY0023.</span>
+            <svg viewBox="0 0 46 8" fill="none" aria-hidden="true">
+              <line class="tag-line" x1="0" y1="4" x2="44" y2="4" stroke="currentColor" stroke-width="1.3"/>
+              <polyline points="40,1 44.5,4 40,7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Story -->
+      <section class="story" id="walk">
+        <div class="stick">
+          <div class="story-frame">
+            <div class="story-still-wrap" aria-hidden="true">
+              <img class="story-still-bg" id="story-still-bg" alt="">
+              <img class="story-still" id="story-still" alt="Full-body GenZify fennec fox character walking in a white varsity jacket and orange shield sunglasses">
+            </div>
+
+            <article class="panel panel-01" id="panel-01">
+              <div class="panel-label">01 /</div>
+              <h2 class="panel-heading">
+                <span class="line-mask"><span class="line-inner">STREETWEAR, BUT</span></span>
+                <span class="line-mask"><span class="line-inner">MADE YOURS</span></span>
+              </h2>
+              <p class="panel-body">Style your <span class="accent">GenZify</span> avatar with limited digital drops, climb the GenZify Fashion Index and shape a look that moves across every world.</p>
+            </article>
+
+            <article class="panel panel-02" id="panel-02">
+              <div class="panel-label">02 /</div>
+              <h2 class="panel-heading">
+                <span class="line-mask"><span class="line-inner">RUN THE</span></span>
+                <span class="line-mask"><span class="line-inner">GENZIFY WALK</span></span>
+              </h2>
+              <p class="panel-body">Hit the catwalk and show off your full wardrobe. Become a <span class="accent">GENZIFY CREATOR</span> and unlock real-world perks.</p>
+            </article>
+
+            <div class="dashes" id="dashes" aria-hidden="true">
+              <div class="dash-track"><div class="dash-fill" id="dash-fill-1"></div></div>
+              <div class="dash-track"><div class="dash-fill" id="dash-fill-2"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Section 3: Partners + Footer -->
+    <section class="partners" id="partners">
+      <div class="partners-head">
+        <div class="partners-label">03 /</div>
+        <h2 class="partners-title">OUR<br>PARTNERS</h2>
+      </div>
+
+      <div class="track" id="partner-track" aria-label="GenZify partners carousel">
+        <div class="card"><div class="card-art" style="background-position: .15% .2%;"></div><div class="card-caption"><span class="card-name">Snowline</span><span class="card-meta">01 · PUFFER</span></div></div>
+        <div class="card"><div class="card-art" style="background-position: 50.07% .2%;"></div><div class="card-caption"><span class="card-name">Hush Hare</span><span class="card-meta">02 · LEATHER</span></div></div>
+        <div class="card"><div class="card-art" style="background-position: 99.94% .2%;"></div><div class="card-caption"><span class="card-name">Night Bandit</span><span class="card-meta">03 · BOMBER</span></div></div>
+        <div class="card"><div class="card-art" style="background-position: .15% 99.7%;"></div><div class="card-caption"><span class="card-name">Hoot &amp; Co</span><span class="card-meta">04 · TAILORING</span></div></div>
+        <div class="card"><div class="card-art" style="background-position: 50.07% 99.7%;"></div><div class="card-caption"><span class="card-name">Axo Lab</span><span class="card-meta">05 · TECH</span></div></div>
+        <div class="card"><div class="card-art" style="background-position: 99.94% 99.7%;"></div><div class="card-caption"><span class="card-name">Ember Knit</span><span class="card-meta">06 · KNITWEAR</span></div></div>
+        <!-- Duplicate set for continuous carousel -->
+        <div class="card"><div class="card-art" style="background-position: .15% .2%;"></div><div class="card-caption"><span class="card-name">Snowline</span><span class="card-meta">01 · PUFFER</span></div></div>
+        <div class="card"><div class="card-art" style="background-position: 50.07% .2%;"></div><div class="card-caption"><span class="card-name">Hush Hare</span><span class="card-meta">02 · LEATHER</span></div></div>
+        <div class="card"><div class="card-art" style="background-position: 99.94% .2%;"></div><div class="card-caption"><span class="card-name">Night Bandit</span><span class="card-meta">03 · BOMBER</span></div></div>
+        <div class="card"><div class="card-art" style="background-position: .15% 99.7%;"></div><div class="card-caption"><span class="card-name">Hoot &amp; Co</span><span class="card-meta">04 · TAILORING</span></div></div>
+        <div class="card"><div class="card-art" style="background-position: 50.07% 99.7%;"></div><div class="card-caption"><span class="card-name">Axo Lab</span><span class="card-meta">05 · TECH</span></div></div>
+        <div class="card"><div class="card-art" style="background-position: 99.94% 99.7%;"></div><div class="card-caption"><span class="card-name">Ember Knit</span><span class="card-meta">06 · KNITWEAR</span></div></div>
+      </div>
+
+      <div class="track-progress" aria-hidden="true">
+        <div class="track-fill" id="track-fill"></div>
+      </div>
+
+      <footer class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-quote">WE SEW, WE STYLE,<br>WE WALK. WE WIN.</div>
+          <div class="footer-manifest">GenZify Studio Manifest</div>
+        </div>
+
+        <div class="footer-connect">CONNECT<br class="connect-br"> WITH<br class="connect-br"> US</div>
+
+        <div class="footer-col">
+          <a href="#partners" class="footer-link" data-scroll-link><span>Our channel</span><span class="arrow">↗</span></a>
+          <a href="#partners" class="footer-link" data-scroll-link><span>View the Market</span><span class="arrow">↗</span></a>
+          <a href="#partners" class="footer-link" data-scroll-link><span>Rarity Ranker</span><span class="arrow">↗</span></a>
+          <a href="#partners" class="footer-link" data-scroll-link><span>GenZify Fashion Index</span><span class="arrow">↗</span></a>
+        </div>
+
+        <div class="footer-col">
+          <a href="#walk" class="footer-link" data-scroll-link><span>The Atelier Journal</span><span class="arrow">↗</span></a>
+          <a href="#top" class="footer-link" data-scroll-link><span>Drops</span><span class="arrow">↗</span></a>
+          <a href="#walk" class="footer-link" data-scroll-link><span>Creator Studio</span><span class="arrow">↗</span></a>
+        </div>
+      </footer>
+
+      <div class="legal">
+        <span class="legal-copy">© 2026 • GENZIFY STUDIO</span>
+        <span class="legal-handle">STYLED BY @GENZIFY</span>
+        <span class="legal-spacer"></span>
+        <a href="#top" class="legal-link" data-scroll-link>TERMS &amp; CONDITIONS</a>
+        <a href="#top" class="legal-link" data-scroll-link>PRIVACY POLICY</a>
+        <div class="dots" aria-hidden="true">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const VIDEO_URL = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261107_145142_a39216fc-13cf-4ce3-baf8-d9bdbfd5f955.mp4';
+      const HERO_STILL_BASE = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005547_8a9e6889-76aa-4688-81b5-4452d9afa4ad.png';
+      const STORY_STILL_BASE = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005547_a3e2027b-0bcb-455d-bef4-6c0c6d722cb1.png';
+      const TOTAL_FRAMES = 241;
+      const FPS = 24;
+
+      const mqPhone = window.matchMedia('(max-width: 820px)');
+      const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const isPhone = () => mqPhone.matches;
+      const isReduced = () => mqReduced.matches;
+      let useVideoBg = !isReduced();
+      let videoPipelineStarted = false;
+      let fallbackStarted = false;
+
+      const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+      function stillWidth() {
+        const raw = document.documentElement.clientWidth * (window.devicePixelRatio || 1) * 1.05;
+        const rounded = Math.round(raw / 64) * 64;
+        return clamp(rounded, 1024, 2048);
+      }
+
+      function loadStills() {
+        if (useVideoBg) return;
+        const w = stillWidth();
+        const heroStill = document.getElementById('hero-still');
+        const storyStill = document.getElementById('story-still');
+        const storyStillBg = document.getElementById('story-still-bg');
+        if (heroStill && !heroStill.src) {
+          heroStill.src = `${HERO_STILL_BASE}&w=${w}&q=85`;
+        }
+        if (storyStill && !storyStill.src) {
+          storyStill.src = `${STORY_STILL_BASE}&w=${w}&q=85`;
+        }
+        if (storyStillBg && !storyStillBg.src && !isPhone()) {
+          storyStillBg.src = `${STORY_STILL_BASE}&w=480&q=85`;
+        }
+      }
+
+      function syncViewportMode() {
+        useVideoBg = !isReduced();
+        document.body.classList.toggle('video-bg', useVideoBg);
+        if (useVideoBg) {
+          if (typeof sizeCanvas === 'function') sizeCanvas();
+          if (typeof startVideoPipeline === 'function') startVideoPipeline();
+          if (typeof renderScene === 'function') renderScene(true);
+        } else {
+          loadStills();
+        }
+      }
+
+      document.body.classList.toggle('video-bg', useVideoBg);
+      loadStills();
+
+      /* Wordmark fitting (desktop only) */
+      const wmLeft = document.getElementById('wm-left');
+      const wmRight = document.getElementById('wm-right');
+
+      function fitWordmarkPart(el, targetDesignPx) {
+        if (!el) return;
+        if (isPhone()) {
+          el.style.letterSpacing = '';
+          return;
+        }
+        const u = document.documentElement.clientWidth / 1440;
+        const letters = el.querySelectorAll('.char').length;
+        if (letters <= 1) return;
+        el.style.letterSpacing = '0px';
+        const natural = el.getBoundingClientRect().width;
+        const targetPx = targetDesignPx * u;
+        let spacing = (targetPx - natural) / (letters - 1);
+        el.style.letterSpacing = `${spacing}px`;
+        const actual = el.getBoundingClientRect().width;
+        if (Math.abs(targetPx - actual) > 0.25) {
+          spacing += (targetPx - actual) / (letters - 1);
+          el.style.letterSpacing = `${spacing}px`;
+        }
+      }
+
+      function fitWordmark() {
+        fitWordmarkPart(wmLeft, 625);
+        fitWordmarkPart(wmRight, 557);
+      }
+
+      /* Menu interactions */
+      const btnMenu = document.getElementById('btn-menu');
+      const menuOverlay = document.getElementById('menu-overlay');
+      function setMenuOpen(open) {
+        document.body.classList.toggle('menu-open', open);
+        btnMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btnMenu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        menuOverlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+      }
+      btnMenu.addEventListener('click', () => {
+        setMenuOpen(!document.body.classList.contains('menu-open'));
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+          setMenuOpen(false);
+        }
+      });
+
+      /* Smooth scroll (Lenis on desktop with motion allowed) */
+      let lenis = null;
+      function scrollToTarget(target, duration = 1.4) {
+        if (lenis) {
+          lenis.scrollTo(target, { duration });
+        } else {
+          const top = typeof target === 'number'
+            ? target
+            : target.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top, behavior: isReduced() ? 'auto' : 'smooth' });
+        }
+      }
+
+      document.querySelectorAll('[data-scroll-link]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href || !href.startsWith('#')) return;
+          const el = href === '#top' ? 0 : document.querySelector(href);
+          if (el !== null) {
+            e.preventDefault();
+            setMenuOpen(false);
+            scrollToTarget(el, 1.4);
+          }
+        });
+      });
+
+      /* Play Trailer button & Avatar icon button */
+      const btnTrailer = document.getElementById('btn-trailer');
+      btnTrailer.addEventListener('click', () => {
+        const walk = document.getElementById('walk');
+        const target = walk.offsetTop + walk.offsetHeight - window.innerHeight;
+        scrollToTarget(target, isPhone() ? 1.8 : 4.5);
+      });
+
+      const partnerTrack = document.getElementById('partner-track');
+      const btnAvatar = document.getElementById('btn-avatar');
+      btnAvatar.addEventListener('click', () => {
+        const partners = document.getElementById('partners');
+        scrollToTarget(partners, 1.4);
+        const cards = partnerTrack.querySelectorAll('.card');
+        if (cards.length) {
+          const idx = Math.floor(Math.random() * 6);
+          const card = cards[idx];
+          const offset = Math.max(0, card.offsetLeft - partnerTrack.clientWidth / 2 + card.clientWidth / 2);
+          partnerTrack.scrollTo({ left: offset, behavior: isReduced() ? 'auto' : 'smooth' });
+        }
+      });
+
+      /* GenZify Key + Space navigation */
+      const genzifyKey = document.getElementById('genzify-key');
+      let keyTimer = null;
+
+      function triggerGenZifyKey() {
+        genzifyKey.classList.add('hit');
+        clearTimeout(keyTimer);
+        keyTimer = setTimeout(() => genzifyKey.classList.remove('hit'), 140);
+
+        const vh = window.innerHeight;
+        const walk = document.getElementById('walk');
+        const partners = document.getElementById('partners');
+        const walkTop = walk.getBoundingClientRect().top + window.scrollY;
+        const partnersTop = partners.getBoundingClientRect().top + window.scrollY;
+
+        const stops = [
+          0,
+          walkTop + 0.02 * vh,
+          walkTop + 1.35 * vh,
+          partnersTop
+        ];
+
+        const y = window.scrollY;
+        let next = stops.find((s) => s > y + 40);
+        if (next === undefined) next = stops[0];
+        scrollToTarget(next, 1.6);
+      }
+
+      genzifyKey.addEventListener('click', triggerGenZifyKey);
+      window.addEventListener('keydown', (e) => {
+        if (e.code !== 'Space') return;
+        const active = document.activeElement;
+        if (active && (active.matches('input, textarea, select, button, a, [contenteditable="true"]') || active.isContentEditable)) {
+          return;
+        }
+        if (document.body.classList.contains('menu-open')) return;
+        e.preventDefault();
+        triggerGenZifyKey();
+      });
+
+      /* Opening Web Animations */
+      let revealed = false;
+      function runOpeningAnimation() {
+        if (revealed) return;
+        revealed = true;
+        fitWordmark();
+
+        if (isReduced()) {
+          document.body.classList.remove('pre');
+          document.body.classList.add('ready');
+          return;
+        }
+
+        const ease = 'cubic-bezier(.16,1,.3,1)';
+        const anims = [];
+        const addAnim = (el, keyframes, duration, delay) => {
+          if (!el) return;
+          anims.push(el.animate(keyframes, { duration, delay, easing: ease, fill: 'backwards' }));
+        };
+
+        document.body.classList.remove('pre');
+
+        if (!useVideoBg) {
+          addAnim(
+            document.getElementById('hero-still'),
+            [
+              { opacity: 0, transform: 'scale(1.08)', filter: 'blur(10px)' },
+              { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }
+            ],
+            1800,
+            0
+          );
+        }
+
+        const wmItems = [
+          ...document.querySelectorAll('#wm-left .char'),
+          document.querySelector('#wordmark .wm-mark'),
+          ...document.querySelectorAll('#wm-right .char')
+        ];
+        wmItems.forEach((el, i) => {
+          addAnim(
+            el,
+            [
+              { opacity: 0, transform: 'translateY(60%) rotate(4deg)' },
+              { opacity: 1, transform: 'translateY(0) rotate(0deg)' }
+            ],
+            1100,
+            250 + i * 55
+          );
+        });
+
+        document.querySelectorAll('.hero-copy .line-inner').forEach((el, i) => {
+          addAnim(
+            el,
+            [
+              { opacity: 0, transform: 'translateY(100%)' },
+              { opacity: 1, transform: 'translateY(0)' }
+            ],
+            900,
+            850 + i * 70
+          );
+        });
+
+        addAnim(
+          document.querySelector('.hero-tag'),
+          [
+            { opacity: 0, transform: 'translateX(-20px)' },
+            { opacity: 1, transform: 'translateX(0)' }
+          ],
+          900,
+          1300
+        );
+
+        document.querySelectorAll('.nav-item').forEach((el, i) => {
+          addAnim(
+            el,
+            [
+              { opacity: 0, transform: 'translateY(-24px)' },
+              { opacity: 1, transform: 'translateY(0)' }
+            ],
+            900,
+            500 + i * 80
+          );
+        });
+
+        document.querySelectorAll('.bar-item').forEach((el, i) => {
+          const isSwitch = el.classList.contains('bar-switch');
+          addAnim(
+            el,
+            [
+              { opacity: 0, transform: isSwitch ? 'translateX(-50%) translateY(24px)' : 'translateY(24px)' },
+              { opacity: 1, transform: isSwitch ? 'translateX(-50%) translateY(0)' : 'translateY(0)' }
+            ],
+            900,
+            700 + i * 80
+          );
+        });
+
+        Promise.all(anims.map((a) => a.finished.catch(() => {}))).then(() => {
+          anims.forEach((a) => a.cancel());
+          document.body.classList.add('ready');
+        });
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(runOpeningAnimation);
+      } else {
+        window.addEventListener('load', runOpeningAnimation);
+      }
+      setTimeout(runOpeningAnimation, 4000);
+      setTimeout(() => {
+        document.body.classList.remove('pre');
+        document.body.classList.add('ready');
+        fitWordmark();
+      }, 6000);
+
+      /* Partners carousel drag + auto-drift + progress bar */
+      const trackFill = document.getElementById('track-fill');
+      let driftActive = !isReduced();
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartScroll = 0;
+      let driftAccum = 0;
+
+      function updateTrackProgress() {
+        const maxScroll = partnerTrack.scrollWidth - partnerTrack.clientWidth;
+        const visibleFrac = partnerTrack.scrollWidth > 0
+          ? partnerTrack.clientWidth / partnerTrack.scrollWidth
+          : 1;
+        const scrollFrac = maxScroll > 0 ? partnerTrack.scrollLeft / maxScroll : 0;
+        const fill = visibleFrac + (1 - visibleFrac) * scrollFrac;
+        trackFill.style.transform = `scaleX(${clamp(fill)})`;
+      }
+
+      function stopDrift() {
+        driftActive = false;
+      }
+
+      partnerTrack.addEventListener('wheel', stopDrift, { passive: true });
+      partnerTrack.addEventListener('touchstart', stopDrift, { passive: true });
+      partnerTrack.addEventListener('pointerdown', (e) => {
+        stopDrift();
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragStartScroll = partnerTrack.scrollLeft;
+        partnerTrack.classList.add('dragging');
+        partnerTrack.setPointerCapture(e.pointerId);
+      });
+      partnerTrack.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX;
+        partnerTrack.scrollLeft = dragStartScroll - dx;
+      });
+      const endDrag = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        partnerTrack.classList.remove('dragging');
+      };
+      partnerTrack.addEventListener('pointerup', endDrag);
+      partnerTrack.addEventListener('pointercancel', endDrag);
+      partnerTrack.addEventListener('scroll', updateTrackProgress, { passive: true });
+      updateTrackProgress();
+
+      /* Scroll-driven UI: nav state, wordmark parallax, story panels & dashes */
+      const wordmark = document.getElementById('wordmark');
+      const stageEl = document.getElementById('stage');
+      const walkEl = document.getElementById('walk');
+      const partnersEl = document.getElementById('partners');
+      const panel01 = document.getElementById('panel-01');
+      const panel02 = document.getElementById('panel-02');
+      const dashes = document.getElementById('dashes');
+      const dashFill1 = document.getElementById('dash-fill-1');
+      const dashFill2 = document.getElementById('dash-fill-2');
+
+      function applyPanelState(panel, opacity, dir) {
+        panel.style.opacity = opacity.toFixed(3);
+        panel.style.pointerEvents = opacity > 0.1 ? 'auto' : 'none';
+        const e = easeInOutCubic(clamp(opacity));
+        const label = panel.querySelector('.panel-label');
+        const lines = panel.querySelectorAll('.panel-heading .line-inner');
+        const body = panel.querySelector('.panel-body');
+
+        if (label) {
+          label.style.transform = `translate3d(${(1 - e) * 16 * dir}px, 0, 0)`;
+        }
+        lines.forEach((line, idx) => {
+          line.style.transform = `translate3d(0, ${(1 - e) * (105 + idx * 20)}%, 0)`;
+        });
+        if (body) {
+          body.style.transform = `translate3d(0, ${(1 - e) * 24}px, 0)`;
+        }
+      }
+
+      function updateScrollUI() {
+        const y = window.scrollY;
+        const vh = window.innerHeight;
+
+        document.body.classList.toggle('scrolled', y > vh * 0.35);
+
+        const pRect = partnersEl.getBoundingClientRect();
+        document.body.classList.toggle('at-end', pRect.top <= vh * 0.55);
+
+        if (!isPhone() && !isReduced()) {
+          const offset = -0.4 * Math.min(1, y / Math.max(1, vh)) * vh;
+          wordmark.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+        } else {
+          wordmark.style.transform = '';
+        }
+
+        if (isPhone() && !useVideoBg) return;
+
+        const wRect = walkEl.getBoundingClientRect();
+        const stickRun = Math.max(1, walkEl.offsetHeight - vh);
+        const p = clamp(-wRect.top / stickRun);
+
+        if (useVideoBg) {
+          const op1 = clamp((p - 0.20) / 0.06) * (1 - clamp((p - 0.43) / 0.06));
+          const op2 = clamp((p - 0.64) / 0.08);
+          applyPanelState(panel01, op1, 1);
+          applyPanelState(panel02, op2, -1);
+
+          dashes.classList.toggle('on-right', !isPhone() && op1 >= op2 && p < 0.55);
+          dashes.style.opacity = Math.max(op1, op2).toFixed(3);
+          dashFill1.style.transform = `scaleX(${clamp((p - 0.20) / 0.35).toFixed(4)})`;
+          dashFill2.style.transform = `scaleX(${clamp((p - 0.55) / 0.45).toFixed(4)})`;
+        } else {
+          const show1 = p < 0.5 ? 1 : 0;
+          const show2 = p >= 0.5 ? 1 : 0;
+          panel01.style.opacity = String(show1);
+          panel01.style.pointerEvents = show1 ? 'auto' : 'none';
+          panel02.style.opacity = String(show2);
+          panel02.style.pointerEvents = show2 ? 'auto' : 'none';
+          dashes.classList.remove('on-right');
+          dashes.style.opacity = '1';
+          dashFill1.style.transform = `scaleX(${clamp(p * 2).toFixed(4)})`;
+          dashFill2.style.transform = `scaleX(${clamp((p - 0.5) * 2).toFixed(4)})`;
+        }
+      }
+
+      /* Scroll-scrubbed WebCodecs scene pipeline (desktop, motion allowed) */
+      const canvas = document.getElementById('scene-canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const frameStore = new Array(TOTAL_FRAMES);
+      const bitmapLRU = new Map();
+      const MAX_LRU = 56;
+      const inFlightDecodes = new Set();
+      let cw = 0;
+      let ch = 0;
+      let videoW = 1280;
+      let videoH = 720;
+      let playhead = 0;
+      let sceneStarted = false;
+      let lastDrawKey = '';
+
+      function sizeCanvas() {
+        if (!canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
+        const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+          cw = w;
+          ch = h;
+          lastDrawKey = '';
+          if (sceneStarted) renderScene(true);
+        }
+      }
+
+      function storeFrame(index, time, blob, leftColor, rightColor) {
+        if (index < 0 || index >= TOTAL_FRAMES || frameStore[index]) return;
+        frameStore[index] = { time, blob, leftColor, rightColor };
+        if (index === 0 && !sceneStarted) {
+          sceneStarted = true;
+          sizeCanvas();
+          queueDecode(0).then(() => {
+            renderScene(true);
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                document.body.classList.add('scene-on');
+              });
+            });
+          });
+        }
+      }
+
+      function queueDecode(index) {
+        if (index < 0 || index >= TOTAL_FRAMES) return Promise.resolve(null);
+        const entry = frameStore[index];
+        if (!entry) return Promise.resolve(null);
+        if (bitmapLRU.has(index)) {
+          const bmp = bitmapLRU.get(index);
+          bitmapLRU.delete(index);
+          bitmapLRU.set(index, bmp);
+          return Promise.resolve(bmp);
+        }
+        if (inFlightDecodes.has(index) || inFlightDecodes.size >= 8) {
+          return Promise.resolve(null);
+        }
+        inFlightDecodes.add(index);
+        return createImageBitmap(entry.blob)
+          .then((bmp) => {
+            inFlightDecodes.delete(index);
+            bitmapLRU.set(index, bmp);
+            if (bitmapLRU.size > MAX_LRU) {
+              const oldestKey = bitmapLRU.keys().next().value;
+              const oldBmp = bitmapLRU.get(oldestKey);
+              bitmapLRU.delete(oldestKey);
+              if (oldBmp && oldBmp.close) oldBmp.close();
+            }
+            lastDrawKey = '';
+            return bmp;
+          })
+          .catch(() => {
+            inFlightDecodes.delete(index);
+            return null;
+          });
+      }
+
+      function findNearestDecoded(targetIdx) {
+        if (bitmapLRU.has(targetIdx)) return targetIdx;
+        for (let d = 1; d <= 12; d++) {
+          if (targetIdx - d >= 0 && bitmapLRU.has(targetIdx - d)) return targetIdx - d;
+          if (targetIdx + d < TOTAL_FRAMES && bitmapLRU.has(targetIdx + d)) return targetIdx + d;
+        }
+        let best = -1;
+        let bestDist = Infinity;
+        for (const k of bitmapLRU.keys()) {
+          const dist = Math.abs(k - targetIdx);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = k;
+          }
+        }
+        return best;
+      }
+
+      function computeFramingRect(cur) {
+        const p = clamp(cur / (TOTAL_FRAMES - 1));
+        const t = clamp((p - 0.35) / 0.55);
+        const et = easeInOutCubic(t);
+
+        if (cw < ch) {
+          let focusX = 0.50;
+          if (p <= 0.32) {
+            focusX = 0.50;
+          } else if (p <= 0.55) {
+            focusX = 0.50 + (0.30 - 0.50) * easeInOutCubic((p - 0.32) / 0.23);
+          } else if (p <= 0.85) {
+            focusX = 0.30 + (0.65 - 0.30) * easeInOutCubic((p - 0.55) / 0.30);
+          } else {
+            focusX = 0.65;
+          }
+          const dh0 = Math.min(ch * 0.58, cw * 1.25);
+          const dw0 = dh0 * (videoW / videoH);
+          const dy0 = ch - dh0 - ch * 0.04;
+
+          const dh1 = Math.min(ch * 0.60, cw * 1.32);
+          const dw1 = dh1 * (videoW / videoH);
+          const dy1 = ch - dh1 - ch * 0.04;
+
+          const dw = dw0 + (dw1 - dw0) * et;
+          const dh = dh0 + (dh1 - dh0) * et;
+          const dy = dy0 + (dy1 - dy0) * et;
+          const dx = cw * 0.5 - dw * focusX;
+          return { dx, dy, dw, dh, et };
+        }
+
+        const boxH = Math.max(cw * 900 / 1440, ch);
+        const s0 = Math.max(cw / videoW, boxH / videoH);
+        const w0 = videoW * s0;
+        const h0 = videoH * s0;
+        const x0 = (cw - w0) / 2;
+        const y0 = (boxH - h0) / 2;
+
+        const s1 = ch / videoH;
+        const w1 = videoW * s1;
+        const h1 = videoH * s1;
+        const x1 = (cw - w1) / 2;
+        const y1 = 0;
+
+        return {
+          dx: x0 + (x1 - x0) * et,
+          dy: y0 + (y1 - y0) * et,
+          dw: w0 + (w1 - w0) * et,
+          dh: h0 + (h1 - h0) * et,
+          et
+        };
+      }
+
+      function renderScene(force = false) {
+        if (!sceneStarted || !cw || !ch) return;
+
+        const baseIdx = clamp(Math.floor(playhead), 0, TOTAL_FRAMES - 1);
+        const nextIdx = clamp(baseIdx + 1, 0, TOTAL_FRAMES - 1);
+        const frac = playhead - baseIdx;
+        const rect = computeFramingRect(playhead);
+
+        const drawKey = `${baseIdx}|${Math.round(frac * 100)}|${Math.round(rect.et * 1000)}|${cw}x${ch}`;
+        if (!force && drawKey === lastDrawKey) return;
+
+        const useIdxA = findNearestDecoded(baseIdx);
+        if (useIdxA === -1) return;
+        const bmpA = bitmapLRU.get(useIdxA);
+        const entryA = frameStore[useIdxA] || frameStore[baseIdx] || frameStore[0];
+        if (!bmpA || !entryA) return;
+
+        lastDrawKey = drawKey;
+
+        const leftColor = entryA.leftColor;
+        const rightColor = entryA.rightColor;
+
+        ctx.globalAlpha = 1;
+        const bgGrad = ctx.createLinearGradient(0, 0, cw, 0);
+        bgGrad.addColorStop(0, leftColor);
+        bgGrad.addColorStop(1, rightColor);
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, cw, ch);
+
+        ctx.drawImage(bmpA, rect.dx, rect.dy, rect.dw, rect.dh);
+
+        if (frac > 0.01 && useIdxA === baseIdx && bitmapLRU.has(nextIdx)) {
+          ctx.globalAlpha = frac;
+          ctx.drawImage(bitmapLRU.get(nextIdx), rect.dx, rect.dy, rect.dw, rect.dh);
+          ctx.globalAlpha = 1;
+        }
+
+        const feather = rect.dw * 0.06;
+        const leftClear = leftColor.replace('rgb(', 'rgba(').replace(')', ',0)');
+        const rightClear = rightColor.replace('rgb(', 'rgba(').replace(')', ',0)');
+        if (rect.dx > 0.5) {
+          const gL = ctx.createLinearGradient(rect.dx, 0, rect.dx + feather, 0);
+          gL.addColorStop(0, leftColor);
+          gL.addColorStop(1, leftClear);
+          ctx.fillStyle = gL;
+          ctx.fillRect(rect.dx - 1, rect.dy, feather + 1, rect.dh);
+        }
+        if (rect.dx + rect.dw < cw - 0.5) {
+          const edgeR = rect.dx + rect.dw;
+          const gR = ctx.createLinearGradient(edgeR - feather, 0, edgeR, 0);
+          gR.addColorStop(0, rightClear);
+          gR.addColorStop(1, rightColor);
+          ctx.fillStyle = gR;
+          ctx.fillRect(edgeR - feather, rect.dy, feather + 1, rect.dh);
+        }
+        if (rect.dy > 0.5) {
+          const featherY = rect.dh * 0.14;
+          const gT = ctx.createLinearGradient(0, rect.dy, 0, rect.dy + featherY);
+          gT.addColorStop(0, leftColor);
+          gT.addColorStop(1, leftClear);
+          ctx.fillStyle = gT;
+          ctx.fillRect(0, rect.dy - 1, cw, featherY + 1);
+        }
+        if (rect.dy + rect.dh < ch - 0.5) {
+          const edgeB = rect.dy + rect.dh;
+          const featherB = rect.dh * 0.12;
+          const gB = ctx.createLinearGradient(0, edgeB - featherB, 0, edgeB);
+          gB.addColorStop(0, leftClear);
+          gB.addColorStop(1, leftColor);
+          ctx.fillStyle = gB;
+          ctx.fillRect(0, edgeB - featherB, cw, featherB + 1);
+        }
+      }
+
+      function createEncoderPool() {
+        const workerCode = `
+          let canvas = null;
+          let ctx = null;
+          function avgStrip(data) {
+            let r = 0, g = 0, b = 0;
+            const count = data.length / 4;
+            for (let i = 0; i < data.length; i += 4) {
+              r += data[i];
+              g += data[i + 1];
+              b += data[i + 2];
+            }
+            return 'rgb(' + Math.round(r / count) + ',' + Math.round(g / count) + ',' + Math.round(b / count) + ')';
+          }
+          self.onmessage = async (e) => {
+            const { frame, index, time } = e.data;
+            const w = frame.displayWidth || frame.codedWidth;
+            const h = frame.displayHeight || frame.codedHeight;
+            if (!canvas || canvas.width !== w || canvas.height !== h) {
+              canvas = new OffscreenCanvas(w, h);
+              ctx = canvas.getContext('2d', { willReadFrequently: true });
+            }
+            ctx.drawImage(frame, 0, 0, w, h);
+            frame.close();
+            const leftColor = avgStrip(ctx.getImageData(0, 0, 4, h).data);
+            const rightColor = avgStrip(ctx.getImageData(Math.max(0, w - 4), 0, 4, h).data);
+            const blob = await canvas.convertToBlob({ type: 'image/jpeg', quality: 0.88 });
+            self.postMessage({ index, time, blob, leftColor, rightColor });
+          };
+        `;
+        const blobUrl = URL.createObjectURL(new Blob([workerCode], { type: 'application/javascript' }));
+        const count = Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 2) - 1));
+        const workers = [];
+        for (let i = 0; i < count; i++) {
+          workers.push(new Worker(blobUrl));
+        }
+        return workers;
+      }
+
+      function startFallbackVideo() {
+        if (fallbackStarted) return;
+        fallbackStarted = true;
+        const v = document.createElement('video');
+        v.muted = true;
+        v.playsInline = true;
+        v.crossOrigin = 'anonymous';
+        v.playbackRate = 0.5;
+        v.style.cssText = 'position:fixed;top:0;left:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1;';
+        v.src = VIDEO_URL;
+        document.body.appendChild(v);
+
+        const off = document.createElement('canvas');
+        const octx = off.getContext('2d', { willReadFrequently: true });
+
+        function avgStrip(data) {
+          let r = 0, g = 0, b = 0;
+          const count = data.length / 4;
+          for (let i = 0; i < data.length; i += 4) {
+            r += data[i];
+            g += data[i + 1];
+            b += data[i + 2];
+          }
+          return `rgb(${Math.round(r / count)},${Math.round(g / count)},${Math.round(b / count)})`;
+        }
+
+        function captureFrame(now, meta) {
+          const w = v.videoWidth || 1280;
+          const h = v.videoHeight || 720;
+          videoW = w;
+          videoH = h;
+          if (off.width !== w || off.height !== h) {
+            off.width = w;
+            off.height = h;
+          }
+          octx.drawImage(v, 0, 0, w, h);
+          const idx = clamp(Math.round(meta.mediaTime * FPS), 0, TOTAL_FRAMES - 1);
+          const leftColor = avgStrip(octx.getImageData(0, 0, 4, h).data);
+          const rightColor = avgStrip(octx.getImageData(Math.max(0, w - 4), 0, 4, h).data);
+          off.toBlob((blob) => {
+            if (!blob) return;
+            if (!sceneStarted && idx !== 0) {
+              storeFrame(0, 0, blob, leftColor, rightColor);
+            }
+            storeFrame(idx, meta.mediaTime, blob, leftColor, rightColor);
+          }, 'image/jpeg', 0.88);
+          if (!v.ended) {
+            v.requestVideoFrameCallback(captureFrame);
+          }
+        }
+
+        if ('requestVideoFrameCallback' in v) {
+          v.requestVideoFrameCallback(captureFrame);
+        } else {
+          v.addEventListener('loadeddata', () => captureFrame(performance.now(), { mediaTime: v.currentTime }));
+          v.addEventListener('timeupdate', () => captureFrame(performance.now(), { mediaTime: v.currentTime }));
+        }
+        v.play().catch(() => {});
+      }
+
+      async function startWebCodecsPipeline() {
+        const supported = (
+          'VideoDecoder' in window &&
+          'EncodedVideoChunk' in window &&
+          'Worker' in window &&
+          'OffscreenCanvas' in window &&
+          typeof ReadableStream !== 'undefined' &&
+          typeof MP4Box !== 'undefined'
+        );
+        if (!supported) {
+          startFallbackVideo();
+          return;
+        }
+
+        try {
+          const workers = createEncoderPool();
+          let inFlightEncode = 0;
+          let streamEnded = false;
+          let flushed = false;
+          let decoder = null;
+          const pendingChunks = [];
+          const tsToIndex = new Map();
+          const ctsToIndex = new Map();
+          let minCts = 0;
+          let trackTimescale = 12288;
+
+          function pumpDecode() {
+            if (!decoder || decoder.state !== 'configured') return;
+            while (
+              pendingChunks.length > 0 &&
+              decoder.decodeQueueSize < 4 &&
+              inFlightEncode < 3 * workers.length
+            ) {
+              const chunk = pendingChunks.shift();
+              decoder.decode(chunk);
+            }
+            if (streamEnded && pendingChunks.length === 0 && !flushed) {
+              flushed = true;
+              decoder.flush().catch(() => {});
+            }
+          }
+
+          workers.forEach((w) => {
+            w.onmessage = (e) => {
+              inFlightEncode = Math.max(0, inFlightEncode - 1);
+              const { index, time, blob, leftColor, rightColor } = e.data;
+              storeFrame(index, time, blob, leftColor, rightColor);
+              pumpDecode();
+            };
+          });
+
+          const mp4boxfile = MP4Box.createFile();
+
+          mp4boxfile.onError = () => startFallbackVideo();
+
+          mp4boxfile.onReady = (info) => {
+            const track = info.videoTracks[0];
+            if (!track) {
+              startFallbackVideo();
+              return;
+            }
+            videoW = track.video.width || 1280;
+            videoH = track.video.height || 720;
+            trackTimescale = track.timescale || 12288;
+
+            let description;
+            const trak = mp4boxfile.getTrackById(track.id);
+            if (trak && trak.samples && trak.samples.length) {
+              const sorted = [...trak.samples].sort((a, b) => a.cts - b.cts);
+              minCts = sorted[0].cts;
+              sorted.forEach((s, i) => {
+                ctsToIndex.set(s.cts, clamp(i, 0, TOTAL_FRAMES - 1));
+              });
+            }
+            for (const entry of trak.mdia.minf.stbl.stsd.entries) {
+              const box = entry.avcC || entry.hvcC || entry.vpcC;
+              if (box) {
+                const ds = new DataStream(undefined, 0, DataStream.BIG_ENDIAN);
+                box.write(ds);
+                description = new Uint8Array(ds.buffer, 8, ds.position - 8);
+                break;
+              }
+            }
+
+            decoder = new VideoDecoder({
+              output: (frame) => {
+                let idx = tsToIndex.get(frame.timestamp);
+                if (idx === undefined) {
+                  const secOffset = (frame.timestamp / 1e6) - (minCts / trackTimescale);
+                  idx = clamp(Math.round(secOffset * FPS), 0, TOTAL_FRAMES - 1);
+                }
+                const time = frame.timestamp / 1e6;
+                const worker = workers[idx % workers.length];
+                inFlightEncode++;
+                worker.postMessage({ frame, index: idx, time }, [frame]);
+              },
+              error: () => {
+                startFallbackVideo();
+              }
+            });
+
+            decoder.ondequeue = pumpDecode;
+
+            decoder.configure({
+              codec: track.codec,
+              codedWidth: videoW,
+              codedHeight: videoH,
+              description,
+              hardwareAcceleration: 'prefer-software'
+            });
+
+            mp4boxfile.setExtractionOptions(track.id, null, { nbSamples: 12 });
+            mp4boxfile.start();
+          };
+
+          mp4boxfile.onSamples = (id, user, samples) => {
+            for (const s of samples) {
+              const ts = Math.round((s.cts * 1e6) / s.timescale);
+              const dur = Math.round((s.duration * 1e6) / s.timescale);
+              let idx = ctsToIndex.get(s.cts);
+              if (idx === undefined) {
+                idx = clamp(Math.round(((s.cts - minCts) / s.timescale) * FPS), 0, TOTAL_FRAMES - 1);
+              }
+              tsToIndex.set(ts, idx);
+              pendingChunks.push(new EncodedVideoChunk({
+                type: s.is_sync ? 'key' : 'delta',
+                timestamp: ts,
+                duration: dur,
+                data: s.data
+              }));
+            }
+            pumpDecode();
+          };
+
+          const res = await fetch(VIDEO_URL, { mode: 'cors' });
+          if (!res.ok || !res.body) throw new Error('Video fetch failed');
+          const reader = res.body.getReader();
+          let offset = 0;
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) {
+              mp4boxfile.flush();
+              streamEnded = true;
+              pumpDecode();
+              break;
+            }
+            const buf = value.buffer.slice(value.byteOffset, value.byteOffset + value.byteLength);
+            buf.fileStart = offset;
+            offset += buf.byteLength;
+            mp4boxfile.appendBuffer(buf);
+          }
+        } catch (err) {
+          startFallbackVideo();
+        }
+      }
+
+      /* Load external scripts (Lenis + mp4box) when needed */
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+
+      if (!isReduced()) {
+        loadScript('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js')
+          .then(() => {
+            if (typeof Lenis !== 'undefined') {
+              lenis = new Lenis({
+                lerp: 0.085,
+                smoothWheel: true,
+                wheelMultiplier: 1,
+                anchors: true
+              });
+            }
+          })
+          .catch(() => {});
+      }
+
+      function startVideoPipeline() {
+        if (videoPipelineStarted) return;
+        videoPipelineStarted = true;
+        sizeCanvas();
+        loadScript('https://cdn.jsdelivr.net/npm/mp4box@0.5.2/dist/mp4box.all.min.js')
+          .then(startWebCodecsPipeline)
+          .catch(startFallbackVideo);
+        setTimeout(() => {
+          if (!sceneStarted && useVideoBg) startFallbackVideo();
+        }, 3500);
+      }
+
+      if (useVideoBg) {
+        startVideoPipeline();
+      }
+
+      /* Main RAF loop: Lenis, partner drift, scene playhead & decode window */
+      let lastTime = performance.now();
+
+      function tick(now) {
+        const dt = Math.min(64, now - lastTime);
+        lastTime = now;
+
+        if (lenis) {
+          lenis.raf(now);
+        }
+
+        if (driftActive && !isDragging) {
+          const maxScroll = partnerTrack.scrollWidth - partnerTrack.clientWidth;
+          if (maxScroll > 0) {
+            driftAccum += dt * 0.03;
+            if (driftAccum >= 1) {
+              const step = Math.floor(driftAccum);
+              driftAccum -= step;
+              let nextLeft = partnerTrack.scrollLeft + step;
+              const half = partnerTrack.scrollWidth / 2;
+              if (nextLeft >= half) nextLeft -= half;
+              partnerTrack.scrollLeft = nextLeft;
+            }
+          }
+        }
+
+        updateScrollUI();
+
+        if (useVideoBg && sceneStarted) {
+          const stageRect = stageEl.getBoundingClientRect();
+          const stageRun = Math.max(1, stageEl.offsetHeight - window.innerHeight);
+          const P = clamp(-stageRect.top / stageRun);
+          const target = Math.min(1, P / 0.85) * (TOTAL_FRAMES - 1);
+
+          const k = lenis ? 0.6 : 0.25;
+          const diff = target - playhead;
+          if (Math.abs(diff) <= 0.02) {
+            playhead = target;
+          } else {
+            playhead += diff * (1 - Math.pow(1 - k, dt / 16.7));
+          }
+
+          const curIdx = clamp(Math.floor(playhead), 0, TOTAL_FRAMES - 1);
+          const tgtIdx = clamp(Math.ceil(target), 0, TOTAL_FRAMES - 1);
+          const lo = Math.max(0, Math.min(curIdx, tgtIdx) - 4);
+          const hi = Math.min(TOTAL_FRAMES - 1, Math.max(curIdx, tgtIdx) + 14);
+          for (let i = curIdx; i <= hi; i++) queueDecode(i);
+          for (let i = curIdx - 1; i >= lo; i--) queueDecode(i);
+
+          renderScene(false);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('resize', () => {
+        syncViewportMode();
+        fitWordmark();
+        updateTrackProgress();
+        if (useVideoBg) sizeCanvas();
+        updateScrollUI();
+      }, { passive: true });
+      mqPhone.addEventListener('change', syncViewportMode);
+      mqReduced.addEventListener('change', syncViewportMode);
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
